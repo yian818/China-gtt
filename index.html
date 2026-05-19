@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铸牢中华民族共同体意识</title>
+    <link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFEEE6 50%, #FFE6E6 100%);
+            color: #8B0000;
+            overflow-x: hidden;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FFF8E7;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #B22222 0%, #CD5C5C 50%, #8B0000 100%);
+            border-radius: 6px;
+            border: 2px solid #FFF8E7;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #8B0000 0%, #B22222 50%, #CD5C5C 100%);
+        }
+
+        /* 动态祥云背景 */
+        .background-clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .cloud {
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.06;
+            color: #8B0000;
+            animation: floatCloud 20s ease-in-out infinite;
+            user-select: none;
+        }
+
+        .cloud:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .cloud:nth-child(2) { top: 30%; right: 10%; animation-delay: -5s; }
+        .cloud:nth-child(3) { bottom: 20%; left: 15%; animation-delay: -10s; }
+        .cloud:nth-child(4) { top: 60%; right: 5%; animation-delay: -15s; }
+        .cloud:nth-child(5) { bottom: 10%; right: 20%; animation-delay: -7s; }
+        .cloud:nth-child(6) { top: 20%; left: 40%; animation-delay: -12s; }
+
+        @keyframes floatCloud {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(5deg); }
+            50% { transform: translate(0, -50px) rotate(0deg); }
+            75% { transform: translate(-30px, -30px) rotate(-5deg); }
+        }
+
+        /* 星星装饰 */
+        .decorative-star {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .decorative-star:nth-child(7) { top: 15%; left: 8%; animation-delay: 0s; }
+        .decorative-star:nth-child(8) { top: 25%; right: 8%; animation-delay: 0.5s; }
+        .decorative-star:nth-child(9) { bottom: 25%; left: 8%; animation-delay: 1s; }
+        .decorative-star:nth-child(10) { bottom: 15%; right: 8%; animation-delay: 1.5s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* 主要内容容器 */
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 每个section的样式 */
+        .section {
+            min-height: 100vh;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            border-bottom: 2px solid rgba(178, 34, 34, 0.1);
+        }
+
+        /* 装饰角落 - 回纹 */
+        .decorative-corner {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 3px solid;
+            border-color: #D4AF37;
+            opacity: 0.6;
+        }
+
+        .decorative-corner.top-left {
+            top: 40px;
+            left: 40px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .decorative-corner.top-right {
+            top: 40px;
+            right: 40px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .decorative-corner.bottom-left {
+            bottom: 40px;
+            left: 40px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .decorative-corner.bottom-right {
+            bottom: 40px;
+            right: 40px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .decorative-corner::before,
+        .decorative-corner::after {
+            content: '';
+            position: absolute;
+            border: 2px solid;
+            border-color: #D4AF37;
+            opacity: 0.4;
+        }
+
+        .decorative-corner.top-left::before {
+            top: 15px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .decorative-corner.top-right::before {
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .decorative-corner.bottom-left::before {
+            bottom: 15px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .decorative-corner.bottom-right::before {
+            bottom: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* 标题样式 */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #8B0000;
+            position: relative;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.1);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.1),
+                            0 0 10px rgba(255, 215, 0, 0.2);
+            }
+            50% { 
+                text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.1),
+                            0 0 20px rgba(255, 215, 0, 0.4),
+                            0 0 30px rgba(255, 165, 0, 0.2);
+            }
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        .section-title::before {
+            left: 50%;
+            transform: translateX(-50%) translateX(-70px);
+        }
+
+        .section-title::after {
+            left: 50%;
+            transform: translateX(-50%) translateX(70px);
+        }
+
+        .section-title .title-dot {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #D4AF37 0%, #FFA500 100%);
+            border-radius: 50%;
+        }
+
+        /* 副标题 */
+        .subtitle {
+            font-size: 1.4rem;
+            color: #B22222;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+        }
+
+        /* 正文内容 */
+        .content {
+            max-width: 1000px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #5C0000;
+            text-align: justify;
+        }
+
+        /* 关键点列表 */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .key-point {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 248, 231, 0.9) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(178, 34, 34, 0.2);
+            box-shadow: 0 8px 32px rgba(139, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-point::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8B0000, #D4AF37, #8B0000);
+        }
+
+        .key-point:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(139, 0, 0, 0.2);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .key-point-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .key-point-title .icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFD700;
+            font-size: 1.1rem;
+            animation: iconRotate 10s linear infinite;
+        }
+
+        @keyframes iconRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .key-point-content {
+            color: #5C0000;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* 引用样式 */
+        .quote {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border-left: 4px solid #D4AF37;
+            padding: 30px 40px;
+            margin: 40px 0;
+            font-style: italic;
+            color: #8B0000;
+            position: relative;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: Georgia, serif;
+        }
+
+        .quote-author {
+            text-align: right;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #B22222;
+        }
+
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-top: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #8B0000, #D4AF37);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            border: 1px solid rgba(178, 34, 34, 0.15);
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(139, 0, 0, 0.15);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #FFD700 0%, #D4AF37 100%);
+            border-radius: 50%;
+            border: 3px solid #8B0000;
+            animation: timelinePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes timelinePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: #8B0000;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content {
+            color: #5C0000;
+            line-height: 1.8;
+        }
+
+        /* 数据统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.05) 0%, rgba(212, 175, 55, 0.08) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(178, 34, 34, 0.2);
+            box-shadow: 0 6px 25px rgba(139, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.1), transparent 30%);
+            animation: statRotate 6s linear infinite;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(139, 0, 0, 0.2);
+        }
+
+        @keyframes statRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stat-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8B0000, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #5C0000;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* 人物卡片 */
+        .person-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 231, 0.9) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(178, 34, 34, 0.2);
+            box-shadow: 0 8px 35px rgba(139, 0, 0, 0.12);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .person-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 16px 50px rgba(139, 0, 0, 0.2);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .person-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #FFD700;
+            position: relative;
+        }
+
+        .person-avatar::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 3px dashed #D4AF37;
+            border-radius: 50%;
+            animation: avatarSpin 20s linear infinite;
+        }
+
+        @keyframes avatarSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .person-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+
+        .person-title {
+            color: #B22222;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .person-desc {
+            color: #5C0000;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* 两栏布局 */
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .column-card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(178, 34, 34, 0.15);
+            box-shadow: 0 6px 25px rgba(139, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .column-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .column-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .column-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .column-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #5C0000;
+            line-height: 1.8;
+            border-bottom: 1px solid rgba(178, 34, 34, 0.08);
+        }
+
+        .column-list li:last-child {
+            border-bottom: none;
+        }
+
+        .column-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #D4AF37;
+            font-size: 0.9rem;
+        }
+
+        /* 行动清单 */
+        .action-list {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 15px;
+            border: 2px solid rgba(178, 34, 34, 0.2);
+            margin-top: 30px;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px dashed rgba(178, 34, 34, 0.2);
+        }
+
+        .action-item:last-child {
+            border-bottom: none;
+        }
+
+        .action-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.2);
+        }
+
+        .action-content h4 {
+            color: #8B0000;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .action-content p {
+            color: #5C0000;
+            line-height: 1.8;
+        }
+
+        /* 小组成员展示 */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .member-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 231, 0.9) 100%);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid rgba(178, 34, 34, 0.15);
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.12);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B0000, #CD5C5C);
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #FFD700;
+        }
+
+        .member-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 4px;
+        }
+
+        .member-role {
+            color: #B22222;
+            font-size: 0.95rem;
+        }
+
+        /* 致谢页 */
+        .thank-you {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .thank-you-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 30px;
+            letter-spacing: 10px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        .thank-you-subtitle {
+            font-size: 1.5rem;
+            color: #B22222;
+            margin-bottom: 40px;
+        }
+
+        .thank-you-decoration {
+            font-size: 4rem;
+            color: #D4AF37;
+            margin: 30px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* 图片容器样式 */
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(139, 0, 0, 0.2);
+            border: 3px solid rgba(212, 175, 55, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .image-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 50px rgba(139, 0, 0, 0.3);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* 双图网格 */
+        .dual-image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .dual-image-grid .image-container {
+            margin: 0;
+        }
+
+        /* 视频播放器样式 */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(139, 0, 0, 0.2);
+            border: 3px solid rgba(212, 175, 55, 0.5);
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-info {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 231, 0.9) 100%);
+            padding: 25px;
+            border-top: 3px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .video-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+
+        .video-desc {
+            color: #5C0000;
+            line-height: 1.8;
+        }
+
+        /* 封面页特有样式 */
+        .cover-main-title {
+            font-size: 4rem;
+            font-weight: 700;
+            text-align: center;
+            color: #8B0000;
+            letter-spacing: 15px;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(139, 0, 0, 0.15),
+                         0 0 20px rgba(255, 215, 0, 0.1);
+            animation: titleGlow 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .cover-decoration {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .cover-decoration-line {
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        .cover-decoration-icon {
+            font-size: 2.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .cover-info {
+            text-align: center;
+            margin-top: 50px;
+            color: #B22222;
+            font-size: 1.3rem;
+            letter-spacing: 5px;
+        }
+
+        .cover-info p {
+            margin: 15px 0;
+        }
+
+        /* 目录页特有样式 */
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            max-width: 700px;
+            margin: 50px auto 0;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 248, 231, 0.9) 100%);
+            border-radius: 12px;
+            border: 2px solid rgba(178, 34, 34, 0.15);
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toc-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: linear-gradient(90deg, rgba(139, 0, 0, 0.1), transparent);
+            transition: width 0.4s ease;
+        }
+
+        .toc-item:hover::before {
+            width: 100%;
+        }
+
+        .toc-item:hover {
+            transform: translateX(15px);
+            box-shadow: 0 8px 30px rgba(139, 0, 0, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .toc-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.2);
+        }
+
+        .toc-text {
+            flex: 1;
+            font-size: 1.25rem;
+            color: #8B0000;
+            font-weight: 600;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toc-arrow {
+            font-size: 1.5rem;
+            color: #D4AF37;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .toc-item:hover .toc-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .section {
+                padding: 50px 30px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+
+            .cover-main-title {
+                font-size: 2.5rem;
+                letter-spacing: 8px;
+            }
+
+            .content {
+                font-size: 1.1rem;
+            }
+
+            .key-points,
+            .person-grid,
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .dual-image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .decorative-corner {
+                width: 50px;
+                height: 50px;
+            }
+
+            .toc-item {
+                padding: 15px 20px;
+            }
+
+            .toc-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 渐变文字 */
+        .gradient-text {
+            background: linear-gradient(135deg, #8B0000 0%, #D4AF37 50%, #8B0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 淡入动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态祥云背景 -->
+    <div class="background-clouds">
+        <div class="cloud">祥</div>
+        <div class="cloud">云</div>
+        <div class="cloud">和</div>
+        <div class="cloud">谐</div>
+        <div class="cloud">团</div>
+        <div class="cloud">结</div>
+    </div>
+
+    <!-- 装饰星星 -->
+    <div class="decorative-star"></div>
+    <div class="decorative-star"></div>
+    <div class="decorative-star"></div>
+    <div class="decorative-star"></div>
+
+    <!-- 主要内容 -->
+    <div class="content-wrapper">
+        <!-- 第1页：封面页 -->
+        <section class="section" id="cover">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="cover-content fade-in">
+                <div class="cover-decoration">
+                    <div class="cover-decoration-line"></div>
+                    <div class="cover-decoration-icon">🌟</div>
+                    <div class="cover-decoration-line"></div>
+                </div>
+                <h1 class="cover-main-title">铸牢中华民族<br>共同体意识</h1>
+                <div class="cover-decoration">
+                    <div class="cover-decoration-line"></div>
+                    <div class="cover-decoration-icon">🏮</div>
+                    <div class="cover-decoration-line"></div>
+                </div>
+                
+                <div class="image-container">
+                    <img src="https://coze-coding-project.tos.coze.site/coze_storage_7636386037865938970/image/generate_image_018bc8f3-f25c-43ec-8cdd-d59cf31f9d00.jpeg?sign=1809523204-8537a4e869-0-c6578592e287dc96a8602005354b5dc1108bb1bf6b192a6dc1b5df0d649b90be" alt="民族团结一家亲">
+                    <div class="image-caption">56个民族一家亲</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第2页：目录页 -->
+        <section class="section" id="toc">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">目 录<span class="title-dot"></span></h2>
+                <ul class="toc-list">
+                    <li class="toc-item" onclick="scrollToSection('connotation')">
+                        <span class="toc-number">一</span>
+                        <span class="toc-text">核心内涵</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('history')">
+                        <span class="toc-number">二</span>
+                        <span class="toc-text">历史脉络</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('significance')">
+                        <span class="toc-number">三</span>
+                        <span class="toc-text">重要意义</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('quotes')">
+                        <span class="toc-number">四</span>
+                        <span class="toc-text">重要论述</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('conditions')">
+                        <span class="toc-number">五</span>
+                        <span class="toc-text">基本国情</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('identity')">
+                        <span class="toc-number">六</span>
+                        <span class="toc-text">五个认同</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('community')">
+                        <span class="toc-number">七</span>
+                        <span class="toc-text">四个与共</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('examples')">
+                        <span class="toc-number">八</span>
+                        <span class="toc-text">榜样力量</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('youth')">
+                        <span class="toc-number">九</span>
+                        <span class="toc-text">青年担当</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                    <li class="toc-item" onclick="scrollToSection('summary')">
+                        <span class="toc-number">十</span>
+                        <span class="toc-text">总结感悟</span>
+                        <span class="toc-arrow">→</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 第3页：核心内涵页 -->
+        <section class="section" id="connotation">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">核心内涵<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p style="text-align: center; font-size: 1.3rem; margin-bottom: 30px;">
+                        <strong class="gradient-text">铸牢中华民族共同体意识</strong>是党的民族工作的主线
+                    </p>
+                    <div class="key-points">
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">♥</span>
+                                共同团结奋斗
+                            </div>
+                            <div class="key-point-content">
+                                56个民族手足相亲、守望相助，共同为实现中华民族伟大复兴的中国梦而努力奋斗。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">★</span>
+                                共同繁荣发展
+                            </div>
+                            <div class="key-point-content">
+                                各民族共同发展经济、文化和社会事业，共享改革发展成果，实现共同富裕。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">✦</span>
+                                休戚与共命运与共
+                            </div>
+                            <div class="key-point-content">
+                                树立正确的国家观、历史观、民族观、文化观、宗教观，增强对伟大祖国的认同。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">◆</span>
+                                人心归聚精神相依
+                            </div>
+                            <div class="key-point-content">
+                                促进各民族交往交流交融，构筑中华民族共有精神家园，巩固和发展社会主义民族关系。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第4页：历史脉络页 -->
+        <section class="section" id="history">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">历史脉络<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">多元一体的历史发展进程</p>
+                    
+                    <div class="video-container">
+                        <video controls poster="https://coze-coding-project.tos.coze.site/coze_storage_7636386037865938970/image/generate_image_bafbb0d0-cee2-4878-ae06-d1f45b9c2c1a.jpeg?sign=1809523206-ff7ec9b68c-0-3474367fdeac346676a9a420298ec59dd7e9faa3c8ed1b634565e6152c24d241">
+                            <source src="https://code.coze.cn/api/sandbox/coze_coding/file/proxy?expire_time=-1&file_path=assets%2F42bac3025320a7980f59579e725c2e8c.mp4&nonce=81326e42-e03d-4600-9877-2570e9642c9a&project_id=7636383912813494322&sign=bc563177818a48ef0f23a95dcf38af24daac5396b9a301e195d12eb35e88121d" type="video/mp4">
+                            您的浏览器不支持视频播放。
+                        </video>
+                    </div>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">先秦时期</div>
+                            <div class="timeline-content">
+                                华夏先民在黄河流域、长江流域繁衍生息，多民族交往交流交融的历史大幕开启，为统一多民族国家奠定基础。
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">秦汉时期</div>
+                            <div class="timeline-content">
+                                秦始皇统一六国，建立中央集权制国家；汉朝开辟丝绸之路，各民族交往更加频繁，统一多民族国家格局初步形成。
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">隋唐至明清</div>
+                            <div class="timeline-content">
+                                各民族在政治、经济、文化上深度融合，统一多民族国家不断巩固和发展，中华民族多元一体格局逐步确立。
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">近代以来</div>
+                            <div class="timeline-content">
+                                面对外敌入侵，56个民族同仇敌忾、共御外侮，共同书写了保家卫国的壮丽史诗，中华民族共同体意识空前觉醒。
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">新时代</div>
+                            <div class="timeline-content">
+                                以习近平同志为核心的党中央把铸牢中华民族共同体意识作为党的民族工作主线，民族团结进步事业取得历史性成就。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第5页：重要意义页 -->
+        <section class="section" id="significance">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">重要意义<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">铸牢中华民族共同体意识的时代价值</p>
+                    <div class="two-column">
+                        <div class="column-card">
+                            <h3 class="column-title">✦ 战略意义</h3>
+                            <ul class="column-list">
+                                <li>维护国家统一和民族团结的必然要求</li>
+                                <li>实现中华民族伟大复兴的基础工程</li>
+                                <li>巩固党的执政地位的重要保证</li>
+                                <li>推进国家治理体系现代化的内在需要</li>
+                                <li>应对百年未有之大变局的战略举措</li>
+                            </ul>
+                        </div>
+                        <div class="column-card">
+                            <h3 class="column-title">✦ 现实价值</h3>
+                            <ul class="column-list">
+                                <li>促进各民族共同繁荣发展的根本遵循</li>
+                                <li>构筑中华民族共有精神家园的核心指引</li>
+                                <li>防范化解民族领域重大风险的治本之策</li>
+                                <li>提升民族事务治理能力的行动指南</li>
+                                <li>开创新时代党的民族工作新局面的主线</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="quote">
+                        中华民族共同体意识是国家统一之基、民族团结之本、精神力量之魂。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第6页：重要论述页 -->
+        <section class="section" id="quotes">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">重要论述<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">习近平总书记关于民族工作的重要论述</p>
+                    <div class="quote">
+                        我们56个民族是一个大家庭，一家人都要过上好日子。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                    <div class="quote">
+                        各民族要像石榴籽一样紧紧抱在一起。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                    <div class="quote">
+                        中华民族是一个命运共同体，一荣俱荣、一损俱损。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                    <div class="quote">
+                        文化认同是最深层次的认同，是民族团结之根、民族和睦之魂。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                    <div class="quote">
+                        做好新时代党的民族工作，要把铸牢中华民族共同体意识作为主线。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第7页：基本国情页 -->
+        <section class="section" id="conditions">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">基本国情<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">我国民族工作的基本情况</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">56</div>
+                            <div class="stat-label">个民族</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">960</div>
+                            <div class="stat-label">万平方公里国土</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">14亿+</div>
+                            <div class="stat-label">中华儿女</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label">年文明历史</div>
+                        </div>
+                    </div>
+                    <div class="key-points" style="margin-top: 50px;">
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">🏛</span>
+                                统一的多民族国家
+                            </div>
+                            <div class="key-point-content">
+                                中国是世界上历史最悠久的统一多民族国家之一，各民族共同缔造了伟大的祖国。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">🌏</span>
+                                辽阔的疆域
+                            </div>
+                            <div class="key-point-content">
+                                民族地区占全国总面积的64%，是我国重要的生态安全屏障、资源能源基地和战略纵深。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">📚</span>
+                                灿烂的文化
+                            </div>
+                            <div class="key-point-content">
+                                各民族共同创造了源远流长、博大精深的中华文化，是中华民族生生不息的精神命脉。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">✊</span>
+                                伟大的精神
+                            </div>
+                            <div class="key-point-content">
+                                在长期历史发展中，各民族共同培育了伟大创造精神、伟大奋斗精神、伟大团结精神、伟大梦想精神。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第8页：五个认同页 -->
+        <section class="section" id="identity">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">五个认同<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">铸牢中华民族共同体意识的核心要求</p>
+                    <div class="key-points">
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">1</span>
+                                对伟大祖国的认同
+                            </div>
+                            <div class="key-point-content">
+                                深刻认识到我们伟大的祖国是各民族共同缔造的，自觉维护国家主权、安全和发展利益。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">2</span>
+                                对中华民族的认同
+                            </div>
+                            <div class="key-point-content">
+                                牢固树立中华民族共同体意识，把自己的命运同中华民族的命运紧紧联系在一起。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">3</span>
+                                对中华文化的认同
+                            </div>
+                            <div class="key-point-content">
+                                坚定文化自信，传承弘扬中华优秀传统文化，构筑中华民族共有精神家园。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">4</span>
+                                对中国共产党的认同
+                            </div>
+                            <div class="key-point-content">
+                                深刻认识到中国共产党是中国特色社会主义事业的领导核心，坚定不移听党话、跟党走。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">5</span>
+                                对中国特色社会主义的认同
+                            </div>
+                            <div class="key-point-content">
+                                坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信，为实现中国梦而奋斗。
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quote" style="margin-top: 50px;">
+                        五个认同是铸牢中华民族共同体意识的核心，是民族团结进步创建的根本方向。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第9页：四个与共页 -->
+        <section class="section" id="community">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">四个与共<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">中华民族共同体理念的生动诠释</p>
+                    <div class="key-points">
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">❤</span>
+                                休戚与共
+                            </div>
+                            <div class="key-point-content">
+                                56个民族同呼吸、共命运，有福同享、有难同当，谁也离不开谁。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">🌟</span>
+                                荣辱与共
+                            </div>
+                            <div class="key-point-content">
+                                各民族的前途命运与国家的前途命运紧密相连，一荣俱荣、一损俱损。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">✊</span>
+                                生死与共
+                            </div>
+                            <div class="key-point-content">
+                                在面对困难挑战时，各民族众志成城、共克时艰，用生命守护共同的家园。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">🤝</span>
+                                命运与共
+                            </div>
+                            <div class="key-point-content">
+                                各民族共同构成你中有我、我中有你的中华民族命运共同体，携手走向美好未来。
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quote" style="margin-top: 50px;">
+                        铸牢中华民族共同体意识，就是要引导各族人民牢固树立休戚与共、荣辱与共、生死与共、命运与共的共同体理念。
+                        <div class="quote-author">—— 习近平</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第10页：榜样力量页 -->
+        <section class="section" id="examples">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">榜样力量<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">民族团结进步先进典型</p>
+                    <div class="key-points" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+                        <div class="person-card">
+                            <div class="person-avatar">🌟</div>
+                            <div class="person-name">乌兰夫</div>
+                            <div class="person-title">党的民族工作杰出领导人</div>
+                            <div class="person-desc">
+                                为我国民族区域自治制度的建立和发展作出了卓越贡献，是民族团结的典范。
+                            </div>
+                        </div>
+                        <div class="person-card">
+                            <div class="person-avatar">✨</div>
+                            <div class="person-name">孔繁森</div>
+                            <div class="person-title">援藏干部楷模</div>
+                            <div class="person-desc">
+                                两次进藏，用生命践行了"热爱人民、无私奉献"的崇高精神，被誉为"新时期的雷锋"。
+                            </div>
+                        </div>
+                        <div class="person-card">
+                            <div class="person-avatar">💫</div>
+                            <div class="person-name">库尔班·吐鲁木</div>
+                            <div class="person-title">民族团结模范</div>
+                            <div class="person-desc">
+                                骑着毛驴上北京看望毛主席，表达翻身解放的喜悦和对党的感恩之情，传为佳话。
+                            </div>
+                        </div>
+                        <div class="person-card">
+                            <div class="person-avatar">⭐</div>
+                            <div class="person-name">黄文秀</div>
+                            <div class="person-title">脱贫攻坚楷模</div>
+                            <div class="person-desc">
+                                放弃大城市工作机会，回到家乡投身脱贫攻坚，用青春和生命诠释了共产党员的初心使命。
+                            </div>
+                        </div>
+                        <div class="person-card">
+                            <div class="person-avatar">🌟</div>
+                            <div class="person-name">王顺友</div>
+                            <div class="person-title">马班邮路忠诚信使</div>
+                            <div class="person-desc">
+                                数十年如一日行走在雪域高原的邮路上，为各族群众传递邮件，被誉为"雪山信使"。
+                            </div>
+                        </div>
+                        <div class="person-card">
+                            <div class="person-avatar">✨</div>
+                            <div class="person-name">尼玛顿珠</div>
+                            <div class="person-title">改革先锋</div>
+                            <div class="person-desc">
+                                带领西藏牧民搞改革、谋发展，探索出牧区改革发展的"尼江模式"，让牧民过上好日子。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第11页：青年担当页 -->
+        <section class="section" id="youth">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">青年担当<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">新时代大学生的责任与使命</p>
+                    
+                    <div class="image-container">
+                        <img src="https://coze-coding-project.tos.coze.site/coze_storage_7636386037865938970/image/generate_image_193b00e8-4fa6-4ee9-8dd5-47dcef0083c6.jpeg?sign=1809523212-0cb641964f-0-df2b09ae703a0962dd3af89fd92f3078de6c996326d29df4e9e58eabedb0779a" alt="青年学生">
+                        <div class="image-caption">各民族青年共同成长</div>
+                    </div>
+                    
+                    <div class="action-list">
+                        <div class="action-item">
+                            <div class="action-number">01</div>
+                            <div class="action-content">
+                                <h4>坚定理想信念</h4>
+                                <p>树立正确的国家观、历史观、民族观、文化观、宗教观，增强"五个认同"，做铸牢中华民族共同体意识的坚定拥护者。</p>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-number">02</div>
+                            <div class="action-content">
+                                <h4>加强学习研究</h4>
+                                <p>认真学习党的民族理论政策，深入了解中华民族历史文化，掌握铸牢中华民族共同体意识的深刻内涵和实践要求。</p>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-number">03</div>
+                            <div class="action-content">
+                                <h4>促进交流交融</h4>
+                                <p>在校园生活中与各民族同学互帮互助、友好相处，积极参与民族团结进步创建活动，共同营造和谐校园氛围。</p>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-number">04</div>
+                            <div class="action-content">
+                                <h4>弘扬优秀文化</h4>
+                                <p>传承弘扬中华优秀传统文化，尊重和保护各民族文化，做中华文化的传播者、继承者、创造者。</p>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-number">05</div>
+                            <div class="action-content">
+                                <h4>担当时代责任</h4>
+                                <p>将个人理想融入国家发展大局，到祖国最需要的地方建功立业，为实现中华民族伟大复兴的中国梦贡献青春力量。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第12页：总结感悟页 -->
+        <section class="section" id="summary">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">总结感悟<span class="title-dot"></span></h2>
+                <div class="content">
+                    <div class="quote">
+                        通过本次学习，我们深刻认识到铸牢中华民族共同体意识的重大意义和时代价值。
+                    </div>
+                    <div class="key-points" style="margin-top: 40px;">
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">📖</span>
+                                思想认识更加深刻
+                            </div>
+                            <div class="key-point-content">
+                                深入学习了习近平总书记关于加强和改进民族工作的重要思想，系统掌握了铸牢中华民族共同体意识的核心要义。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">🎯</span>
+                                政治立场更加坚定
+                            </div>
+                            <div class="key-point-content">
+                                增强了"四个意识"、坚定了"四个自信"、做到了"两个维护"，更加坚定了听党话、跟党走的决心。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">💪</span>
+                                责任担当更加明确
+                            </div>
+                            <div class="key-point-content">
+                                深刻认识到作为新时代大学生的历史使命和时代责任，立志为民族团结进步事业贡献自己的力量。
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-title">
+                                <span class="icon">🚀</span>
+                                行动方向更加清晰
+                            </div>
+                            <div class="key-point-content">
+                                明确了在日常学习生活中如何践行铸牢中华民族共同体意识，从自身做起、从小事做起。
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quote" style="margin-top: 50px;">
+                        让我们以此次学习为新的起点，携手同心、砥砺前行，共同谱写新时代民族团结进步事业的新篇章！
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第13页：小组成员页 -->
+        <section class="section" id="members">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="fade-in">
+                <h2 class="section-title">小组成员<span class="title-dot"></span></h2>
+                <div class="content">
+                    <p class="subtitle">民族团结进步小组</p>
+                    <div class="member-grid">
+                        <div class="member-card">
+                            <div class="member-avatar">李</div>
+                            <div class="member-name">李博文</div>
+                            <div class="member-role">组长</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">胡</div>
+                            <div class="member-name">胡超</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">梁</div>
+                            <div class="member-name">梁快</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">徐</div>
+                            <div class="member-name">徐文博</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">郭</div>
+                            <div class="member-name">郭俊松</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">禹</div>
+                            <div class="member-name">禹宁伟</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">王</div>
+                            <div class="member-name">王峰</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">刘</div>
+                            <div class="member-name">刘志昂</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">马</div>
+                            <div class="member-name">马军</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">张</div>
+                            <div class="member-name">张政宇</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-avatar">黄</div>
+                            <div class="member-name">黄登庆</div>
+                            <div class="member-role">组员</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 50px; color: #B22222; font-size: 1.2rem; letter-spacing: 3px;">
+                        <p>班级：计算机252班</p>
+                        <p style="margin-top: 15px;">日期：2026.5.20</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第14页：致谢页 -->
+        <section class="section" id="thanks">
+            <div class="decorative-corner top-left"></div>
+            <div class="decorative-corner top-right"></div>
+            <div class="decorative-corner bottom-left"></div>
+            <div class="decorative-corner bottom-right"></div>
+            <div class="thank-you fade-in">
+                <div class="thank-you-decoration">🏮 🌟 🎉 🌟 🏮</div>
+                <h1 class="thank-you-title">汇报完毕</h1>
+                <h2 class="thank-you-subtitle">感谢聆听</h2>
+                <div class="thank-you-decoration">
+                    <div class="cover-decoration-line"></div>
+                    <div class="cover-decoration-icon">🙏</div>
+                    <div class="cover-decoration-line"></div>
+                </div>
+                <div style="margin-top: 40px; color: #B22222; font-size: 1.3rem; letter-spacing: 5px;">
+                    <p>请批评指正</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 滚动到指定section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 滚动时淡入动画
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有带fade-in类的元素
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 初始时触发一次检查
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('visible');
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>
